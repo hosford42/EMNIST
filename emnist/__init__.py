@@ -197,7 +197,7 @@ def parse_idx(data):
     shape = []
     for dim in range(dims):
         offset = 4 * (dim + 1)
-        dim_size = int(numpy.frombuffer(data[offset:offset + 4], dtype='>u4'))
+        dim_size = int(numpy.frombuffer(data[offset:offset + 4], dtype='>u4').squeeze())
         shape.append(dim_size)
     shape = tuple(shape)
     offset = 4 * (dims + 1)
